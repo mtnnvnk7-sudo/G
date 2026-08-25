@@ -1,4 +1,26 @@
-<!--
+<bun install
+bun run check
+bun run build
+--# 1️⃣ تحديث Termux
+pkg update && pkg upgrade -y
+
+# 2️⃣ تثبيت المتطلبات
+pkg install python git -y
+
+# 3️⃣ الانتقال إلى المشروع
+cd project-name
+
+# 4️⃣ إنشاء البيئة الافتراضية
+python -m venv .venv
+
+# 5️⃣ تفعيل البيئة
+source .venv/bin/activate
+
+# 6️⃣ تثبيت المكتبات
+pip install -r requirements.txt
+
+# 7️⃣ تشغيل المشروع
+python main.py
   ~ This file is part of Visual Code Space.
   ~
   ~ Visual Code Space is free software: you can redistribute it and/or modify it under the terms of
