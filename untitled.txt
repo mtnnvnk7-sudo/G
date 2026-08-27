@@ -1,0 +1,110 @@
+# 🚀 Full Stack Dashboard
+
+مشروع Dashboard احترافي مبني بـ React + Node.js + PostgreSQL
+
+## 🛠 التقنيات المستخدمة
+
+### Frontend
+- **React 18** + **Vite**
+- **Redux Toolkit** - إدارة الحالة
+- **React Router v6** - التنقل بين الصفحات
+- **Tailwind CSS** - التصميم
+- **Axios** - طلبات HTTP مع Auto Refresh Token
+
+### Backend
+- **Node.js** + **Express**
+- **PostgreSQL** + **Prisma ORM**
+- **JWT** (Access Token 15m + Refresh Token 7d)
+- **Bcrypt** - تشفير كلمات المرور
+- **Zod** - التحقق من البيانات
+- **Helmet + CORS + Rate Limiting** - الأمان
+
+---
+
+## ⚡ تشغيل المشروع
+
+### 1. المتطلبات
+- Node.js 18+
+- PostgreSQL مثبت ويعمل
+
+### 2. إعداد قاعدة البيانات
+```bash
+# أنشئ قاعدة بيانات PostgreSQL
+createdb dashboard_db
+```
+
+### 3. إعداد المتغيرات البيئية
+```bash
+# عدّل ملف .env في الجذر
+DATABASE_URL="postgresql://YOUR_USER:YOUR_PASSWORD@localhost:5432/dashboard_db"
+JWT_ACCESS_SECRET=your_secret_here
+JWT_REFRESH_SECRET=your_refresh_secret_here
+```
+
+### 4. تثبيت الحزم وتشغيل المشروع
+```bash
+# تثبيت كل الحزم
+npm run install:all
+
+# تهيئة قاعدة البيانات
+cd server
+npx prisma migrate dev --name init
+npx prisma generate
+
+# تشغيل المشروع (Frontend + Backend معاً)
+cd ..
+npm run dev
+```
+
+---
+
+## 📁 هيكل المشروع
+
+```
+dashboard/
+├── client/          # React + Vite (Port: 5173)
+│   └── src/
+│       ├── pages/       # صفحات التطبيق
+│       ├── store/       # Redux slices
+│       ├── hooks/       # Custom hooks
+│       ├── services/    # Axios + API calls
+│       └── router/      # Protected routes
+│
+├── server/          # Node.js + Express (Port: 5000)
+│   ├── controllers/ # منطق العمل
+│   ├── routes/      # API endpoints
+│   ├── middleware/  # Auth, Error, Validation
+│   ├── services/    # JWT service
+│   ├── prisma/      # Database schema
+│   └── config/      # DB connection
+│
+└── .env             # متغيرات البيئة
+```
+
+---
+
+## 🔐 نقاط API
+
+| الطريقة | المسار | الوصف |
+|---------|--------|-------|
+| POST | `/api/auth/register` | تسجيل مستخدم جديد |
+| POST | `/api/auth/login` | تسجيل الدخول |
+| POST | `/api/auth/refresh` | تجديد Access Token |
+| POST | `/api/auth/logout` | تسجيل الخروج |
+| GET | `/api/auth/me` | بيانات المستخدم الحالي |
+| GET | `/api/users` | كل المستخدمين (Admin) |
+| PUT | `/api/users/profile` | تحديث الملف الشخصي |
+
+---
+
+## 🔄 آلية JWT + Refresh Token
+
+```
+Login → Access Token (15 دقيقة) + Refresh Token في Cookie
+         ↓
+    Access Token ينتهي
+         ↓
+Axios Interceptor → POST /auth/refresh → Access Token جديد
+         ↓
+    Refresh Token ينتهي → إعادة تسجيل الدخول
+```
