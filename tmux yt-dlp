@@ -1,0 +1,38 @@
+#nano ~/termux-mirror-test.bash~/termux-mirror-test.bashtermux-change-repopkg
+install curl bashtermux-change-repopkg-ychmod +x
+~/termux-mirror-test.bash/data/data/com.termux/files/usr/bin/bash pkg update &1&
+pkg upgrade set -u TIMEOUT=8 MIRRORS=(
+"https://packages-cf.termux.dev/apt/termux-main"
+"https://packages.termux.dev/apt/termux-main"
+"https://mirror.accum.se/mirror/termux.dev/termux-main"
+"https://ftp.agdsn.de/termux/termux-main"
+"https://termux.mentality.rip/termux-main" )
+TMP_DIR="$HOME/.cache/termux-mirror-test" RESULTS="$TMP_DIR/results.txt" mkdir
+-p "$TMP_DIR" : > "$RESULTS" echo echo
+"==========================================" echo " Termux Mirror Speed Tester"
+echo "==========================================" echo for MIRROR in
+"${MIRRORS[@]}"; do NAME="${MIRROR#https://}" URL="$MIRROR/dists/stable/Release"
+echo "Testing: $NAME" RESULT=$(curl \ --silent \ --show-error \ --location \
+--max-time "$TIMEOUT" \ --connect-timeout "$TIMEOUT" \ --write-out "%{http_code}
+%{time_total} %{speed_download}" \ --output /dev/null \ "$URL" 2>/dev/null) if [
+$? -eq 0 ]; then HTTP=$(echo "$RESULT" | awk '{print $1}') TIME=$(echo "$RESULT"
+| awk '{print $2}') SPEED=$(echo "$RESULT" | awk '{print $3}') if [ "$HTTP" =
+"200" ]; then SPEED_KB=$(awk "BEGIN {printf \"%.2f\", $SPEED/1024}") echo " OK"
+echo " Time : ${TIME}s" echo " Speed: ${SPEED_KB} KB/s" echo echo
+"$TIME|$SPEED|$MIRROR" >> "$RESULTS" else echo " HTTP error: $HTTP" echo fi else
+echo " FAILED / TIMEOUT" echo fi done if [ ! -s "$RESULTS" ]; then echo "❌ لم
+يتم العثور على مرآة تعمل." exit 1 fi BEST=$(sort -n "$RESULTS" |import os
+import platform
+
+print("System:", platform.system())
+print("Release:", platform.release())
+print("Machine:", platform.machine())
+
+os.system("df -h")mkdir -p ~/.termux && echo "allow-external-apps = true" >> ~/.termux/termux.properties && termux-reload-settingshttps://vt.tiktok.com/ZSVVf5G1W/1.03.01-50ac80f-19.08.26https://www.youtube.com/redirect?event=video_description&redir_token=QUM4Zm9rUVdHQXR5dG1DZ3ladjlCVXdhTktsenxBR3JiS2FreTQwRDMtOHZjRFBqREtJNlpDa2pST0N5UU1uWEJPTzZEQWJUTGZBQ2xTMDRtR3A4SXR6YnVpMXhqLVFVWVQzbm44RnN2SDVvNGN4OW1kUEtUUWRjRk5HWUdBU2gt&q=https%3A%2F%2Ft.me%2Fehabtv%2F15727&v=TLkr1AmK8LY head -n 1)
+BEST_TIME=$(echo "$BEST" | cut -d'|' -f1) BEST_SPEED=$(echo "$BEST" | cut -d'|'
+-f2) BEST_MIRROR=$(echo "$BEST" | cut -d'|' -f3) echo
+"==========================================" echo " BEST MIRROR" echo
+"==========================================" echo echo "Mirror : $BEST_MIRROR"
+echo "Latency: ${BEST_TIME}s" echo "Speed : $(awk "BEGIN {printf \"%.2f\",
+$BEST_SPEED/1024}") KB/s" echo echo "=========================================="
+echo
